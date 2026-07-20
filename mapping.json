@@ -1,0 +1,14 @@
+{
+  "description": "Field mapping: Fake Store API order -> ERP sales_orders table. Same concept as Celigo's import mapping: each entry maps a source path to a destination field, with optional transforms.",
+  "entity": "sales_orders",
+  "key_field": "external_id",
+  "mappings": [
+    { "source": "id",              "dest": "external_id",   "transform": "to_string" },
+    { "source": "userId",          "dest": "customer_ref",  "transform": "prefix:CUST-" },
+    { "source": "date",            "dest": "order_date",    "transform": "date_only" },
+    { "source": "products",        "dest": "line_count",    "transform": "count" },
+    { "source": "products",        "dest": "total_units",   "transform": "sum:quantity" },
+    { "source": "__static__",      "dest": "source_system", "value": "fakestore" },
+    { "source": "__now__",         "dest": "synced_at" }
+  ]
+}
